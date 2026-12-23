@@ -1,6 +1,7 @@
 import { buildDossier, DossierError } from './vendor/makefun-game.ts';
-import { readdirSync, statSync, copyFileSync, mkdirSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { readdirSync, statSync, copyFileSync, mkdirSync, existsSync, writeFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const MAKEFUN_OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 
@@ -19,10 +20,11 @@ function copyDir(src: string, dest: string): void {
 }
 
 function copyGameAndScreenshots(): void {
+    const entryRoot = process.env.MAKEFUN_BOT_DIR || dirname(fileURLToPath(import.meta.url));
     const gameDest = join(MAKEFUN_OUTPUT_DIR, 'game');
     const screenshotsDest = join(MAKEFUN_OUTPUT_DIR, 'screenshots');
-    copyDir('game', gameDest);
-    copyDir('screenshots', screenshotsDest);
+    copyDir(join(entryRoot, 'game'), gameDest);
+    copyDir(join(entryRoot, 'screenshots'), screenshotsDest);
 }
 
 function writeDossier(): void {
@@ -36,8 +38,7 @@ function writeDossier(): void {
 
     const dossierBytes = buildDossier(MAKEFUN_OUTPUT_DIR, caps);
     const dossierPath = join(MAKEFUN_OUTPUT_DIR, 'dossier.json');
-    const fs = require('node:fs');
-    fs.writeFileSync(dossierPath, Buffer.from(dossierBytes));
+    writeFileSync(dossierPath, Buffer.from(dossierBytes));
 }
 
 function main(): void {

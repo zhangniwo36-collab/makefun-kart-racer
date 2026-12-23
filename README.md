@@ -82,11 +82,15 @@ kart-entry3/
 │       ├── render.js       # Canvas rendering
 │       ├── input.js        # Keyboard input handling
 │       └── main.js         # Game loop and state management
+├── screenshots/
+│   ├── 1-grid.png          # Real rendered starting grid
+│   ├── 2-race.png          # Real rendered mid-race state
+│   └── 3-finish.png        # Real rendered results screen
 ├── vendor/
 │   └── makefun-game.ts     # MakeFun build tool (unchanged)
 ├── .makefun/
 │   └── owner.json          # Owner wallet address
-├── main.ts                 # Build script
+├── main.ts                 # Build script (uses entryRoot from import.meta.url or MAKEFUN_BOT_DIR)
 ├── LICENSE                 # MIT License
 └── README.md
 ```
