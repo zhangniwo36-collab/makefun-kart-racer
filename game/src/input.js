@@ -124,6 +124,10 @@ export class InputManager {
         }
         return false;
     }
+
+    consumeRestart() {
+        return this.consumeKey('KeyR');
+    }
 }
 
 export const inputManager = new InputManager();

@@ -157,7 +157,7 @@ export class Renderer {
         }
 
         ctx.fillStyle = '#00ffff';
-        ctx.font = 'bold 14px Orbitron, monospace';
+        ctx.font = 'bold 14px "Orbitron", "Segoe UI", monospace';
         ctx.textAlign = 'center';
         ctx.fillText('FINISH', 0, -width / 2 - 10);
 

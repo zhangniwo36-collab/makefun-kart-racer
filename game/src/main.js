@@ -1,9 +1,13 @@
 import { Kart, KART_COLORS, KART_NAMES } from './kart.js';
-import { Track, TRACK_CENTERLINE, TRACK_WIDTH_ROAD, TRACK_WIDTH_GRASS, START_GRID, FINISH_LINE, TRACK_BOUNDS, getTrackSegmentProgress, getPositionOnTrack, getTrackAngle } from './track.js';
+import { TRACK_CENTERLINE, TRACK_WIDTH_ROAD, TRACK_WIDTH_GRASS, START_GRID, FINISH_LINE, TRACK_BOUNDS, getTrackSegmentProgress, getPositionOnTrack, getTrackAngle } from './track.js';
 import { ItemBox, Banana, Shell, ItemPickupEffect, createItemBoxes } from './items.js';
 import { AIController, createAIControllers } from './ai.js';
 import { Renderer, createRenderer } from './render.js';
-import { InputManager, createInputManager } from './input.js';
+import { InputManager, inputManager } from './input.js';
+
+function createInputManager() {
+    return inputManager;
+}
 
 const canvas = document.getElementById('gameCanvas');
 const uiOverlay = document.getElementById('uiOverlay');
@@ -379,10 +383,7 @@ function updateUI() {
 
     document.getElementById('lapCounter').textContent = `LAP ${playerKart.lap} / ${totalLaps}`;
 
-    const pos = playerKart.position;
-    const suffixes = ['ST', 'ND', 'RD', 'TH', 'TH', 'TH', 'TH', 'TH', 'TH', 'TH', 'TH', 'TH', 'TH', 'TH', 'TH', 'TH', 'TH', 'TH'];
-    const suffix = suffixes[pos - 1] || 'TH';
-    document.getElementById('positionDisplay').textContent = `${pos}${suffix}`;
+    updatePositionDisplay();
 
     const speed = Math.round(Math.abs(playerKart.speed) * 0.6);
     document.getElementById('speedMeter').textContent = `${speed} km/h`;
@@ -396,6 +397,15 @@ function updateUI() {
     }
 
     renderer.drawMinimap(karts, playerKart);
+}
+
+function updatePositionDisplay() {
+    if (!playerKart || gameState === 'showcase') return;
+
+    const pos = playerKart.position;
+    const suffixes = ['ST', 'ND', 'RD', 'TH', 'TH', 'TH', 'TH', 'TH', 'TH', 'TH', 'TH', 'TH', 'TH', 'TH', 'TH', 'TH', 'TH', 'TH'];
+    const suffix = suffixes[pos - 1] || 'TH';
+    document.getElementById('positionDisplay').textContent = `${pos}${suffix}`;
 }
 
 function showResults() {
